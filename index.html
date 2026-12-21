@@ -92,13 +92,6 @@ nav a:hover{text-decoration:underline}
 .go{animation:go 5s ease-in-out infinite}
 @keyframes go{0%,18%{transform:none}50%{transform:translate(9px,-9px)}82%,100%{transform:none}}
 
-.games .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
-.games p{margin:18px 0 20px;color:#D5DAE3;max-width:36em}
-.boards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,22px)}
-.boards svg{width:100%;height:auto;display:block}
-.boards figcaption{margin-top:10px;font-size:.95rem}
-figure{margin:0}
-
 footer{background:var(--paper);color:var(--black)}
 footer p{margin:16px 0 28px;max-width:44em;font-size:1.12rem;color:var(--slate)}
 footer .btn{background:var(--black);color:var(--paper)}
@@ -107,7 +100,7 @@ footer .btn.line{background:none;color:var(--black)}
 footer small{display:block;margin-top:56px;font-size:.9rem;color:var(--slate)}
 
 @media(max-width:860px){
- .hero .in,.tube .in,.games .in,.job{grid-template-columns:minmax(0,1fr)}
+ .hero .in,.tube .in,.job{grid-template-columns:minmax(0,1fr)}
  .tools{grid-template-columns:repeat(2,minmax(0,1fr))}
  .tube .big{justify-self:start;max-width:260px;order:-1;margin-left:-8px}
 }
@@ -127,7 +120,7 @@ footer small{display:block;margin-top:56px;font-size:.9rem;color:var(--slate)}
   <a class="home" href="#" aria-label="Atul Kumar, home">
     <svg viewBox="18 20 66 60" aria-hidden="true"><g fill="none" stroke="#2563EB" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 68 36.5 32 49 68M58 32V68M58 54 68.5 43.2M63.5 49.5 76 68M30.5 54H42.5"/></g><circle cx="76" cy="35" r="5.6" fill="#F7F7F5"/></svg>
     <span>Atul Kumar</span></a>
-  <nav aria-label="Main"><a href="#work">Work</a><a href="#videos">Videos</a><a href="#games">Games</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#videos">Videos</a><a href="#contact">Contact</a></nav>
 </div></header>
 
 <main id="main">
@@ -203,19 +196,11 @@ footer small{display:block;margin-top:56px;font-size:.9rem;color:var(--slate)}
   <svg class="big" viewBox="18 14 74 62" aria-hidden="true"><g fill="none" stroke="#111" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 68 36.5 32 49 68M58 32V68M58 54 68.5 43.2M63.5 49.5 76 68M30.5 54H42.5"/></g><circle class="go" cx="76" cy="35" r="5.6" fill="#F7F7F5"/></svg>
 </div></section>
 
-<section class="band games" id="games"><div class="in">
-  <div>
-    <h2>Lite Puzzle Games</h2>
-    <p>I also make calm daily logic puzzles for Android. There's a new challenge every day, 9,000 practice puzzles, and hints that explain the next step.</p>
-    <a href="https://indiedevatulkap.github.io/privacy-policies/lite-puzzle-games/">Privacy policy</a>
-  </div>
-  <div class="boards" id="boards"></div>
-</div></section>
 </main>
 
 <footer class="band" id="contact"><div class="in">
   <h2>Say hello</h2>
-  <p>LinkedIn is best for work. For the games, including feedback and data requests, use email.</p>
+  <p>LinkedIn is best for work. For anything else, send me an email.</p>
   <div class="row"><a class="btn" href="https://www.linkedin.com/in/atul-kumar-iitk">LinkedIn</a><a class="btn line" href="mailto:indiedevatulkap@gmail.com">indiedevatulkap@gmail.com</a></div>
   <small>© 2026 Atul Kumar</small>
 </div></footer>
@@ -268,14 +253,6 @@ $('shots').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=
 [4,13,20,27,31,38].forEach(i=>now[i]=next++);
 draw();tell('6 of these 40 objects (black) changed since backup 1. Back up again and only those 6 get copied.');
 
-const P='#F7F7F5',B='#2563EB',sq=(x,y,f,z=24)=>`<rect x="${x*25+1}" y="${y*25+1}" width="${z-1}" height="${z-1}" rx="4" fill="${f}"/>`;
-const grid=f=>Array.from({length:16},(_,k)=>f(k%4,k>>2)).join('');
-const q=[1,3,0,2], bin=['0110','1001','0011','1100'];
-const board=(name,g)=>`<figure><svg viewBox="0 0 100 100" aria-hidden="true">${g}</svg><figcaption>${name}</figcaption></figure>`;
-$('boards').innerHTML=
- board('Queen Grid',grid((x,y)=>sq(x,y,(x+y)%2?'#2A2A2A':'#383838')+(q[y]===x?`<path d="M${x*25+5} ${y*25+18}v-10l4 4 3.5-6 3.5 6 4-4v10Z" fill="${P}"/>`:'')))+
- board('Binary Grid',grid((x,y)=>sq(x,y,'#2A2A2A')+(bin[y][x]==='1'?`<circle cx="${x*25+12.5}" cy="${y*25+12.5}" r="7" fill="${B}"/>`:`<circle cx="${x*25+12.5}" cy="${y*25+12.5}" r="6" fill="none" stroke="${P}" stroke-width="2.2"/>`)))+
- board('Number Path',grid((x,y)=>sq(x,y,'#2A2A2A'))+`<path d="M12.5 12.5H87.5V37.5H12.5V62.5H87.5V87.5H12.5" fill="none" stroke="${B}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>`+[[12.5,12.5,1],[62.5,37.5,2],[37.5,62.5,3],[12.5,87.5,4]].map(([x,y,n])=>`<circle cx="${x}" cy="${y}" r="9" fill="${P}"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111">${n}</text>`).join(''));
 }
 </script>
 </body>
